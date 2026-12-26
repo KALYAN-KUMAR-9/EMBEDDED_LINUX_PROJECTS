@@ -56,3 +56,15 @@ pw: beagle
 11. see the terminal which dmesg command already ran.
 
 
+
+Additional installation to be done for host compilation:
+======================================
+How to Fix the Missing BTF & Pahole Warnings
+
+• Install the dwarves package:
+	• The pahole (Poke-a-Hole) tool is part of the dwarves package in Ubuntu.
+	• Run this command in your terminal:bash
+	sudo apt update && sudo apt install dwarves
+
+Install the full kernel headers and debug symbols
+	sudo apt install linux-headers-$(uname -r) linux-tools-$(uname -r)
