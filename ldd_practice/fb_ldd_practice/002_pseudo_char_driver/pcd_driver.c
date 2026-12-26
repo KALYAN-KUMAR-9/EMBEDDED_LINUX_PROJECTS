@@ -70,6 +70,9 @@ static ssize_t pcd_read (struct file *filep, char __user *buff, size_t count, lo
 {
 	pr_info("pcd read function requested %zu  bytes\n", count);
 	pr_info("Current file position = %lld\n", *f_pos);
+	
+	if (*f_pos < 0)
+		return -EINVAL;
 
 	/*Adjust the count*/
 	if(((*f_pos)+count) > DEV_MEM_SIZE){
@@ -96,12 +99,15 @@ static ssize_t pcd_write (struct file *filep, const char __user *buff, size_t co
 	pr_info("pcd write function requestd %zu bytes\n", count);
 	pr_info("Current file position = %lld\n", *f_pos);
 
+	if (*f_pos < 0)
+		return -EINVAL;
+
 	/*Adjust the count*/
 	if(((*f_pos)+count) > DEV_MEM_SIZE){
 		count = DEV_MEM_SIZE - (*f_pos);
 	}
 
-	if(!count){
+	if(count == 0){
 		pr_err("No Space left in this device\n");
 		return -ENOMEM;
 	}
@@ -246,4 +252,4 @@ module_exit(pcd_module_cleanup);
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("KALYAN KUMAR");
 MODULE_DESCRIPTION("A Sample peudo character driver");
-MODULE_VERSION("0.0.1");
+MODULE_VERSION("0.1.0");
